@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guard Tech Group - Letterhead</title>
+    <style>
+        /* --- GLOBAL STYLES --- */
+        body { margin: 0; font-family: 'Montserrat', sans-serif; background-color: #f5f7fa; }
+        .tab-buttons { display: flex; justify-content: center; margin: 10px 0; }
+        .tab-buttons button { padding: 8px 16px; margin: 0 4px; border: none; background: #fff; font-weight: 600; cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.3s; font-size: 12px; }
+        .tab-buttons button:hover { background: #f0f0f0; }
+        .tab-buttons button.active { border-bottom-color: #2e86de; color: #2e86de; }
+        .tab-content { display: none; padding: 0; margin: 0 auto; }
+        .tab-content.active { display: block; }
+        .letterhead-container { width: 210mm; min-height: 297mm; margin: 0 auto; position: relative; }
+        .letterhead { width: 100%; height: 297mm; background: #fff; box-sizing: border-box; padding: 8mm 12mm; display: flex; flex-direction: column; position: relative; }
+        .header { text-align: center; border-bottom: 2px solid #c0392b; padding-bottom: 3px; position: relative; margin-bottom: 5px; }
+        .header img { display: block; margin: 0 auto; height: 70px; }
+        .company-name { font-size: 20px; font-weight: 800; color: #8B0000; text-transform: uppercase; line-height: 1.2; }
+        .address { font-size: 9px; font-weight: 600; color: #2e86de; margin: 1px 0; }
+        .name-designation { position: absolute; top: 80px; left: 12mm; font-size: 11px; color: #333; text-align: left; line-height: 1.2; }
+        .name-designation div { margin-bottom: 2px; }
+        .date-display { text-align: right; font-size: 11px; font-weight: bold; color: #2c3e50; margin: 5px 0; }
+        .content { flex: 1; font-size: 11px; margin: 10px 0; text-align: justify; line-height: 1.3; }
+        .content h3, .content h4 { text-align: center; color: #2e86de; margin-bottom: 5px; font-size: 12px; }
+        .data-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 10px; text-align: center; }
+        .data-table th, .data-table td { border: 1px solid #ccc; padding: 3px; text-align: center; }
+        .data-table th { background: #2e86de; color: white; font-size: 10px; }
+        .data-table .grand-total { background: #ffe0b2; font-weight: bold; }
+        .footer { border-top: 2px solid #10ac84; font: italic 11px Montserrat, sans-serif; color: #2c3e50; text-align: center; padding-top: 5px; margin-top: auto; }
+        .signatures { display: flex; justify-content: space-between; width: 100%; margin-top: 30px; padding: 0 12mm; box-sizing: border-box; }
+        .signature-block { text-align: center; width: 30%; font-size: 10px; color: #333; position: relative; padding-top: 30px; }
+        .signature-line { border-top: 1px solid #000; width: 80%; margin: 3px auto 0; }
+        .signature-block img { max-width: 80px; max-height: 40px; position: absolute; top: 0; left: 50%; transform: translateX(-50%); }
+        .download-container { text-align: center; margin: 15px 0; }
+        .download-btn { padding: 10px 20px; margin: 0 6px; background: linear-gradient(135deg, #2e86de, #10ac84); color: #fff; font-weight: bold; border: none; border-radius: 4px; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1); animation: pulse 2s infinite; transition: box-shadow 0.3s, transform 0.3s; font-size: 12px; }
+        .download-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 8px rgba(0,0,0,0.15); }
+        @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .setting-container, .conveyance-container, .entertainment-container, .saved-files-container { max-width: 800px; margin: 15px auto; padding: 15px; background: #fff; border-radius: 6px; box-shadow: 0 0 8px rgba(0,0,0,0.05); }
+        .setting-container label, .conveyance-container label, .entertainment-container label { display: block; margin: 6px 0 3px; font-weight: 600; color: #2c3e50; font-size: 12px; }
+        .setting-container input[type="text"], .setting-container input[type="date"], .setting-container input[type="file"], .conveyance-container input, .entertainment-container input { width: 100%; padding: 8px; margin-bottom: 10px; font-size: 12px; border: 1px solid #ccc; border-radius: 3px; box-sizing: border-box; }
+        .conveyance-container select, .entertainment-container select { width: 100%; padding: 8px; margin-bottom: 10px; font-size: 12px; border: 1px solid #ccc; border-radius: 3px; box-sizing: border-box; }
+        .setting-container button, .conveyance-container button, .entertainment-container button { width: 100%; padding: 10px; font-weight: bold; background: #2e86de; color: #fff; border: none; border-radius: 3px; cursor: pointer; transition: background 0.3s; font-size: 12px; }
+        .setting-container button:hover, .conveyance-container button:hover, .entertainment-container button:hover { background: #1e6fc9; }
+        .file-list { list-style: none; padding: 0; }
+        .file-list li { display: flex; justify-content: space-between; align-items: center; padding: 10px; margin-bottom: 8px; background: #f9f9f9; border: 1px solid #e0e0e0; border-radius: 4px; flex-wrap: wrap; }
+        .file-info strong { font-size: 13px; color: #2e86de; }
+        .file-info span { font-size: 10px; color: #555; margin-left: 8px; }
+        .file-actions button { margin-left: 6px; padding: 6px 10px; border: none; cursor: pointer; border-radius: 3px; transition: opacity 0.3s; font-size: 11px; }
+        .file-actions .edit { background: #2e86de; color: #fff; }
+        .file-actions button:not(.edit) { background: #10ac84; color: #fff; }
+        .file-actions .delete { background: #c0392b; color: #fff; }
+        .file-actions button:hover { opacity: 0.9; }
+        .data-table th, .data-table td { text-align: center; }
+        /* New style for compact tables in letterhead */
+        .data-table-compact th, .data-table-compact td { padding: 2px; font-size: 9px; }
+        .data-table-compact th { background: #2e86de; color: white; }
+        .amount-in-words { text-align: left !important; padding-left: 5px !important; font-size: 9px !important; background-color: #e3f2fd !important; }
+        .modal { display: none; position: fixed; z-index: 1; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.4); padding-top: 40px; }
+        .modal-content { background-color: #fefefe; margin: 3% auto; padding: 15px; border: 1px solid #888; width: 80%; max-width: 450px; border-radius: 6px; position: relative; }
+        .modal-content label { display: block; margin-bottom: 6px; font-weight: bold; font-size: 12px; }
+        .modal-content input, .modal-content select { width: calc(100% - 16px); padding: 8px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 3px; box-sizing: border-box; font-size: 12px; }
+        .modal-content button { background-color: #2e86de; color: white; padding: 8px 16px; border: none; border-radius: 3px; cursor: pointer; width: auto; margin-right: 8px; font-size: 12px; }
+        .modal-content button:hover { background-color: #1e6fc9; }
+        .close-button { color: #aaa; float: right; font-size: 22px; font-weight: bold; position: absolute; top: 8px; right: 15px; }
+        .close-button:hover, .close-button:focus { color: black; text-decoration: none; cursor: pointer; }
+        /* Styles for Autocomplete */
+        .autocomplete-items {
+            position: absolute;
+            border: 1px solid #d4d4d4;
+            border-bottom: none;
+            border-top: none;
+            z-index: 99;
+            top: 100%;
+            left: 0;
+            right: 0;
+            font-size: 12px;
+        }
+        .autocomplete-items div {
+            padding: 8px;
+            cursor: pointer;
+            background-color: #fff;
+            border-bottom: 1px solid #d4d4d4;
+        }
+        .autocomplete-items div:hover {
+            background-color: #e9e9e9;
+        }
+        .autocomplete-active {
+            background-color: DodgerBlue !important;
+            color: #ffffff;
+        }
+        .autocomplete {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div id="app-content">
+        <div class="tab-buttons">
+            <button class="tab-btn active" onclick="window.showTab('letterhead-tab', event)">Letterhead</button>
+            <button class="tab-btn" onclick="window.showTab('setting-tab', event)">Settings</button>
+            <button class="tab-btn" onclick="window.showTab('conveyance-tab', event)">Conveyance</button>
+            <button class="tab-btn" onclick="window.showTab('entertainment-tab', event)">Entertainment</button>
+            <button class="tab-btn" onclick="window.showTab('saved-files-tab', event)">Saved Files</button>
+        </div>
+
+        <div class="tab-content active" id="letterhead-tab">
+            <div class="letterhead-container">
+                <div class="letterhead" id="letterhead">
+                    <div class="header">
+                        <img id="logoPreview" style="display:none;" />
+                        <div class="company-name" id="displayCompanyName"> Guard Tech Group</div>
+                        <div class="address" id="displayCompanyAddress"></div>
+                    </div>
+                    <div class="name-designation">
+                        <div id="displayName"></div>
+                        <div id="displayDesignation"></div>
+                    </div>
+                    <div class="date-display" id="displayDate"></div>
+                    <div class="content" id="letterheadContent"></div>
+                    <div class="signatures">
+                        <div class="signature-block">
+                            <img id="preparedBySignature" style="display:none;" />
+                            <div class="signature-line"></div>
+                            Prepared By
+                        </div>
+                        <div class="signature-block">
+                            <div class="signature-line"></div>
+                            Approved By
+                        </div>
+                        <div class="signature-block">
+                            <img id="receivedBySignature" style="display:none;" />
+                            <div class="signature-line"></div>
+                            Received By
+                        </div>
+                    </div>
+                    <div class="footer" id="displayFooterSlogan"></div>
+                </div>
+            </div>
+            <div class="download-container">
+                <button class="download-btn" onclick="window.generatePDF()">Download Letterhead (PDF)</button>
+                <button class="download-btn" onclick="window.saveCurrentLetterhead()">Save Current Letterhead</button>
+            </div>
+        </div>
+
+        <div class="tab-content" id="setting-tab">
+            <div class="setting-container">
+                <label>Company Name:</label>
+                <input type="text" id="companyName" />
+                <label>Company Address:</label>
+                <input type="text" id="companyAddress" />
+                <label>Name (for Bill):</label>
+                <input type="text" id="billName" />
+                <label>Designation (for Bill):</label>
+                <input type="text" id="billDesignation" />
+                <label>Upload Prepared By Signature:</label>
+                <input type="file" id="preparedBySignatureUpload" accept="image/*" onchange="window.previewSignature('preparedBySignatureUpload', 'preparedBySignature')"/>
+                <label>Upload Received By Signature:</label>
+                <input type="file" id="receivedBySignatureUpload" accept="image/*" onchange="window.previewSignature('receivedBySignatureUpload', 'receivedBySignature')"/>
+                <hr>
+                <h3>Generate Bill</h3>
+                <label>From Date:</label>
+                <input type="date" id="billStartDate" />
+                <label>To Date:</label>
+                <input type="date" id="billEndDate" />
+                <button onclick="window.generateBill()">Generate Bill</button>
+                <hr>
+                <button onclick="window.saveSettings()">Apply Settings</button>
+            </div>
+        </div>
+
+        <div class="tab-content" id="conveyance-tab">
+            <div class="conveyance-container">
+                <h3 style="text-align:center;">Conveyance Entries</h3>
+                <label>Date:</label>
+                <input type="date" id="conveyanceDate" />
+                <label>Place From:</label>
+                <div class="autocomplete">
+                    <input type="text" id="placeFrom" />
+                </div>
+                <label>Place To:</label>
+                <div class="autocomplete">
+                    <input type="text" id="placeTo" />
+                </div>
+                <label>Purpose:</label>
+                <select id="purpose">
+                    <option value="">Select Purpose</option>
+                    <option>Meeting</option>
+                    <option>Project Work</option>
+                    <option>Other</option>
+                </select>
+                <label>Transport:</label>
+                <input type="text" id="transportMode" />
+                <label>Amount:</label>
+                <input type="number" id="conveyanceAmount" />
+                <button onclick="window.addConveyanceEntry()">Add Entry</button>
+                <table class="data-table" id="conveyanceTable">
+                    <thead><tr>
+                        <th>Date</th><th>From</th><th>To</th><th>Purpose</th><th>Transport</th><th>Amount (৳)</th><th>Actions</th>
+                    </tr></thead>
+                    <tbody id="conveyanceTableBody"></tbody>
+                    <tfoot>
+                        <tr><td colspan="5" style="text-align:right;"><strong>Total:</strong></td><td class="grand-total" id="conveyanceGrandTotal">0</td><td></td></tr>
+                        <tr><td colspan="7" id="conveyanceGrandTotalWords" class="amount-in-words" style="font-weight:bold;"></td></tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+
+        <div class="tab-content" id="entertainment-tab">
+            <div class="entertainment-container">
+                <h3 style="text-align:center;">Entertainment Entries</h3>
+                <label>Date:</label>
+                <input type="date" id="entertainmentDate" />
+                <label>Visited Place:</label>
+                <div class="autocomplete">
+                    <input type="text" id="visitedPlace" />
+                </div>
+                <label>Food Type:</label>
+                <select id="foodType">
+                    <option value="">Select Food Type</option><option>Breakfast</option><option>Lunch</option><option>Dinner</option>
+                    <option>Transport Food</option><option>Snacks</option><option>Beverages</option>
+                </select>
+                <label>Amount:</label>
+                <input type="number" id="entertainmentAmount" />
+                <button onclick="window.addEntertainmentEntry()">Add Entry</button>
+                <table class="data-table" id="entertainmentTable">
+                    <thead><tr>
+                        <th>Date</th><th>Visited Place</th><th>Food Type</th><th>Amount (৳)</th><th>Actions</th>
+                    </tr></thead>
+                    <tbody id="entertainmentTableBody"></tbody>
+                    <tfoot>
+                        <tr><td colspan="3" style="text-align:right;"><strong>Total:</strong></td><td class="grand-total" id="entertainmentGrandTotal">0</td><td></td></tr>
+                        <tr><td colspan="5" id="entertainmentGrandTotalWords" class="amount-in-words" style="font-weight:bold;"></td></tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+
+        <div class="tab-content" id="saved-files-tab">
+            <div class="saved-files-container">
+                <h3 style="text-align:center;">Your Saved Letterheads</h3>
+                <ul id="savedFilesList" class="file-list"></ul>
+            </div>
+        </div>
+
+        <div id="conveyanceEditModal" class="modal">
+            <div class="modal-content">
+                <span class="close-button" onclick="window.closeModal('conveyanceEditModal')">×</span>
+                <h3>Edit Conveyance</h3>
+                <label>Date:</label>
+                <input type="date" id="modalConveyanceDate" />
+                <label>Place From:</label>
+                <input type="text" id="modalPlaceFrom" />
+                <label>Place To:</label>
+                <input type="text" id="modalPlaceTo" />
+                <label>Purpose:</label>
+                <select id="modalPurpose">
+                    <option value="">Select Purpose</option>
+                    <option>Meeting</option>
+                    <option>Project Work</option>
+                    <option>Other</option>
+                </select>
+                <label>Transport:</label>
+                <input type="text" id="modalTransportMode" />
+                <label>Amount:</label>
+                <input type="number" id="modalConveyanceAmount" />
+                <button onclick="window.saveConveyanceEdit()">Save Changes</button>
+            </div>
+        </div>
+
+        <div id="entertainmentEditModal" class="modal">
+            <div class="modal-content">
+                <span class="close-button" onclick="window.closeModal('entertainmentEditModal')">×</span>
+                <h3>Edit Entertainment</h3>
+                <label>Date:</label>
+                <input type="date" id="modalEntertainmentDate" />
+                <label>Visited Place:</label>
+                <input type="text" id="modalVisitedPlace" />
+                <label>Food Type:</label>
+                <select id="modalFoodType">
+                    <option value="">Select Food Type</option><option>Breakfast</option><option>Lunch</option><option>Dinner</option>
+                    <option>Transport Food</option><option>Snacks</option><option>Beverages</option>
+                </select>
+                <label>Amount:</label>
+                <input type="number" id="modalEntertainmentAmount" />
+                <button onclick="window.saveEntertainmentEdit()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.0/firebase-database-compat.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <script>
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCYq8iA7LxA6eRV3tXdz9TkQyWsnGROAB0",
+            authDomain: "datacenter-28305.firebaseapp.com",
+            databaseURL: "https://datacenter-28305-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "datacenter-28305",
+            storageBucket: "datacenter-28305.firebasestorage.app",
+            messagingSenderId: "681792917707",
+            appId: "1:681792917707:web:51d14c45229a6a63f64b4e",
+            measurementId: "G-GG61ZNXSHM"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        const $ = id => document.getElementById(id);
+        const DB_PATH = 'letterheadAppData'; // Single path for all data
+
+        let conveyanceEntries = [];
+        let entertainmentEntries = [];
+        let savedLetterheads = [];
+        let currentSettings = {};
+        let currentBillHtml = "";
+
+        let conveyancePlaces = new Set();
+        let entertainmentPlaces = new Set();
+
+        function loadData() {
+            database.ref(DB_PATH).on('value', (snapshot) => {
+                const data = snapshot.val();
+                
+                // Initialize data if it doesn't exist
+                if (!data) {
+                    currentSettings = {
+                        companyName: 'Guard Tech Group',
+                        companyAddress: '',
+                        billName: '',
+                        billDesignation: '',
+                        preparedBySignature: '',
+                        receivedBySignature: ''
+                    };
+                    saveData();
+                    return;
+                }
+                
+                // Update local variables
+                currentSettings = data.settings || {
+                    companyName: 'Guard Tech Group',
+                    companyAddress: '',
+                    billName: '',
+                    billDesignation: '',
+                    preparedBySignature: '',
+                    receivedBySignature: ''
+                };
+                
+                conveyanceEntries = data.conveyanceEntries || [];
+                entertainmentEntries = data.entertainmentEntries || [];
+                savedLetterheads = data.savedLetterheads || [];
+                currentBillHtml = data.currentBillHtml || "";
+                
+                // Update autocomplete places
+                conveyancePlaces = new Set();
+                conveyanceEntries.forEach(entry => {
+                    conveyancePlaces.add(entry.placeFrom);
+                    conveyancePlaces.add(entry.placeTo);
+                });
+                
+                entertainmentPlaces = new Set();
+                entertainmentEntries.forEach(entry => {
+                    entertainmentPlaces.add(entry.visitedPlace);
+                });
+                
+                // Apply settings and render UI
+                applySettings(currentSettings);
+                renderConveyanceTable();
+                renderEntertainmentTable();
+                renderSavedFiles();
+
+                if (currentBillHtml) {
+                    $('letterheadContent').innerHTML = currentBillHtml;
+                }
+
+                autocomplete($("placeFrom"), Array.from(conveyancePlaces));
+                autocomplete($("placeTo"), Array.from(conveyancePlaces));
+                autocomplete($("visitedPlace"), Array.from(entertainmentPlaces));
+            });
+        }
+
+        function saveData() {
+            const data = {
+                settings: currentSettings,
+                conveyanceEntries,
+                entertainmentEntries,
+                savedLetterheads,
+                currentBillHtml
+            };
+            
+            database.ref(DB_PATH).set(data)
+                .catch(error => {
+                    console.error('Error saving data:', error);
+                });
+        }
+
+        function applySettings(s) {
+            $('displayCompanyName').textContent = s.companyName || 'Guard Tech Group';
+            $('displayCompanyAddress').textContent = s.companyAddress || '';
+            $('displayName').textContent = s.billName ? `Name : ${s.billName}` : "";
+            $('displayDesignation').textContent = s.billDesignation ? `Designation : ${s.billDesignation}` : "";
+            $('displayDate').textContent = new Date().toLocaleDateString('en-GB');
+            $('companyName').value = s.companyName || '';
+            $('companyAddress').value = s.companyAddress || '';
+            $('billName').value = s.billName || '';
+            $('billDesignation').value = s.billDesignation || '';
+
+            if (s.preparedBySignature) {
+                $('preparedBySignature').src = s.preparedBySignature;
+                $('preparedBySignature').style.display = 'block';
+            } else {
+                $('preparedBySignature').style.display = 'none';
+            }
+
+            if (s.receivedBySignature) {
+                $('receivedBySignature').src = s.receivedBySignature;
+                $('receivedBySignature').style.display = 'block';
+            } else {
+                $('receivedBySignature').style.display = 'none';
+            }
+        }
+        
+        function saveSettings() {
+            currentSettings.companyName = $('companyName').value;
+            currentSettings.companyAddress = $('companyAddress').value;
+            currentSettings.billName = $('billName').value;
+            currentSettings.billDesignation = $('billDesignation').value;
+            
+            saveData();
+            
+            alert('Settings saved!');
+            applySettings(currentSettings);
+        }
+
+        function previewSignature(uploadId, imgId) {
+            const fileInput = $(uploadId);
+            const file = fileInput.files[0];
+            
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    currentSettings[imgId === 'preparedBySignature' ? 'preparedBySignature' : 'receivedBySignature'] = e.target.result;
+                    $(imgId).src = e.target.result;
+                    $(imgId).style.display = 'block';
+                    saveData();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        function showTab(id, e) {
+            document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            $(id).classList.add('active');
+            if (e) e.target.classList.add('active');
+        }
+
+        function generatePDF() {
+            const opt = {
+                margin: [8, 12, 8, 12],
+                filename: 'Letterhead.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak: { avoid: ['.signatures', '.footer'] }
+            };
+            html2pdf().from($('letterhead')).set(opt).save();
+        }
+
+        function generateUniqueId() {
+            return '_' + Math.random().toString(36).substr(2, 9);
+        }
+
+        function saveCurrentLetterhead() {
+            currentSettings = {
+                companyName: $('companyName').value,
+                companyAddress: $('companyAddress').value,
+                billName: $('billName').value,
+                billDesignation: $('billDesignation').value,
+                preparedBySignature: $('preparedBySignature').src,
+                receivedBySignature: $('receivedBySignature').src,
+            };
+
+            if (!currentSettings.companyName || !currentSettings.companyAddress) {
+                alert('Set company name & address first.');
+                return;
+            }
+
+            const obj = {
+                id: generateUniqueId(),
+                ...currentSettings,
+                billContent: $('letterheadContent').innerHTML,
+                saveDate: new Date().toISOString()
+            };
+            
+            savedLetterheads.unshift(obj);
+            
+            saveData();
+            
+            alert('Letterhead saved!');
+            showTab('saved-files-tab');
+            renderSavedFiles();
+        }
+
+        function renderSavedFiles() {
+            const ul = $('savedFilesList');
+            ul.innerHTML = '';
+            
+            if (!savedLetterheads.length) {
+                ul.innerHTML = '<p style="text-align:center;color:#555;">No letterheads saved yet.</p>';
+                return;
+            }
+            
+            savedLetterheads.forEach(f => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <div class="file-info">
+                        <strong>${f.companyName}</strong>
+                        <span>Saved: ${formatDate(f.saveDate)}</span>
+                    </div>
+                    <div class="file-actions">
+                        <button class="edit" onclick="window.editSaved('${f.id}')">Load</button>
+                        <button onclick="window.downloadSaved('${f.id}')">Download</button>
+                        <button class="delete" onclick="window.deleteSaved('${f.id}')">Delete</button>
+                    </div>`;
+                ul.appendChild(li);
+            });
+        }
+
+        function editSaved(id) {
+            const f = savedLetterheads.find(x => x.id === id);
+            if (!f) return;
+            
+            currentSettings = { ...f };
+            applySettings(currentSettings);
+            $('letterheadContent').innerHTML = f.billContent;
+            showTab('letterhead-tab');
+        }
+
+        function downloadSaved(id) {
+            const f = savedLetterheads.find(x => x.id === id);
+            if (!f) return;
+            
+            applySettings(f);
+            $('letterheadContent').innerHTML = f.billContent;
+            setTimeout(generatePDF, 200);
+        }
+
+        function deleteSaved(id) {
+            if (!confirm('Delete this template?')) return;
+            
+            savedLetterheads = savedLetterheads.filter(x => x.id !== id);
+            
+            saveData();
+            
+            renderSavedFiles();
+        }
+
+        function formatDate(d) {
+            if (!d) return "";
+            const dt = new Date(d);
+            const options = { day: '2-digit', month: '2-digit', year: 'numeric' };
+            return dt.toLocaleDateString('en-GB', options).split('/').join('.');
+        }
+
+        function sortEntriesByDate(entries) {
+            return entries.sort((a, b) => new Date(a.date) - new Date(b.date));
+        }
+
+        function addConveyanceEntry() {
+            const date = $('conveyanceDate').value;
+            const placeFrom = $('placeFrom').value;
+            const placeTo = $('placeTo').value;
+            const purpose = $('purpose').value;
+            const transportMode = $('transportMode').value;
+            const amount = parseFloat($('conveyanceAmount').value);
+            
+            if (!date || !placeFrom || !placeTo || !purpose || !transportMode || isNaN(amount) || amount <= 0) {
+                return alert('Please fill all conveyance fields with valid values.');
+            }
+            
+            conveyanceEntries.push({
+                date,
+                placeFrom,
+                placeTo,
+                purpose,
+                transportMode,
+                amount
+            });
+            
+            conveyanceEntries = sortEntriesByDate(conveyanceEntries);
+            
+            // Add to autocomplete places
+            conveyancePlaces.add(placeFrom);
+            conveyancePlaces.add(placeTo);
+            autocomplete($("placeFrom"), Array.from(conveyancePlaces));
+            autocomplete($("placeTo"), Array.from(conveyancePlaces));
+            
+            saveData();
+            
+            renderConveyanceTable();
+            
+            // Clear form
+            $('conveyanceDate').value = '';
+            $('placeFrom').value = '';
+            $('placeTo').value = '';
+            $('purpose').value = '';
+            $('transportMode').value = '';
+            $('conveyanceAmount').value = '';
+        }
+
+        function renderConveyanceTable() {
+            const tbody = $('conveyanceTableBody');
+            tbody.innerHTML = '';
+            
+            let total = 0;
+            
+            conveyanceEntries.forEach((entry, index) => {
+                total += entry.amount;
+                
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${formatDate(entry.date)}</td>
+                    <td>${entry.placeFrom}</td>
+                    <td>${entry.placeTo}</td>
+                    <td>${entry.purpose}</td>
+                    <td>${entry.transportMode}</td>
+                    <td>৳ ${entry.amount.toFixed(2)}</td>
+                    <td>
+                        <button onclick="window.openConveyanceEdit(${index})">Edit</button>
+                        <button onclick="window.deleteConveyance(${index})">Delete</button>
+                    </td>
+                `;
+            });
+            
+            $('conveyanceGrandTotal').textContent = `৳ ${total.toFixed(2)}`;
+            $('conveyanceGrandTotalWords').textContent = `Amount in words: ${convertNumberToWords(total)}`;
+        }
+
+        let conveyanceEditIndex = -1;
+
+        function openConveyanceEdit(index) {
+            conveyanceEditIndex = index;
+            const entry = conveyanceEntries[index];
+            
+            $('modalConveyanceDate').value = entry.date;
+            $('modalPlaceFrom').value = entry.placeFrom;
+            $('modalPlaceTo').value = entry.placeTo;
+            $('modalPurpose').value = entry.purpose;
+            $('modalTransportMode').value = entry.transportMode;
+            $('modalConveyanceAmount').value = entry.amount;
+            
+            $('conveyanceEditModal').style.display = 'block';
+        }
+
+        function saveConveyanceEdit() {
+            const entry = conveyanceEntries[conveyanceEditIndex];
+            
+            const oldPlaceFrom = entry.placeFrom;
+            const oldPlaceTo = entry.placeTo;
+            
+            entry.date = $('modalConveyanceDate').value;
+            entry.placeFrom = $('modalPlaceFrom').value;
+            entry.placeTo = $('modalPlaceTo').value;
+            entry.purpose = $('modalPurpose').value;
+            entry.transportMode = $('modalTransportMode').value;
+            entry.amount = parseFloat($('modalConveyanceAmount').value);
+            
+            // Update autocomplete places if needed
+            if (entry.placeFrom !== oldPlaceFrom) {
+                conveyancePlaces.delete(oldPlaceFrom);
+                conveyancePlaces.add(entry.placeFrom);
+                autocomplete($("placeFrom"), Array.from(conveyancePlaces));
+            }
+            
+            if (entry.placeTo !== oldPlaceTo) {
+                conveyancePlaces.delete(oldPlaceTo);
+                conveyancePlaces.add(entry.placeTo);
+                autocomplete($("placeTo"), Array.from(conveyancePlaces));
+            }
+            
+            conveyanceEntries = sortEntriesByDate(conveyanceEntries);
+            
+            $('conveyanceEditModal').style.display = 'none';
+            saveData();
+            renderConveyanceTable();
+        }
+
+        function deleteConveyance(index) {
+            if (!confirm('Delete this conveyance entry?')) return;
+            
+            const entry = conveyanceEntries[index];
+            conveyancePlaces.delete(entry.placeFrom);
+            conveyancePlaces.delete(entry.placeTo);
+            
+            conveyanceEntries.splice(index, 1);
+            
+            saveData();
+            
+            renderConveyanceTable();
+        }
+
+        function addEntertainmentEntry() {
+            const date = $('entertainmentDate').value;
+            const visitedPlace = $('visitedPlace').value;
+            const foodType = $('foodType').value;
+            const amount = parseFloat($('entertainmentAmount').value);
+            
+            if (!date || !visitedPlace || !foodType || isNaN(amount) || amount <= 0) {
+                return alert('Please fill all entertainment fields with valid values.');
+            }
+            
+            entertainmentEntries.push({
+                date,
+                visitedPlace,
+                foodType,
+                amount
+            });
+            
+            entertainmentEntries = sortEntriesByDate(entertainmentEntries);
+            
+            // Add to autocomplete places
+            entertainmentPlaces.add(visitedPlace);
+            autocomplete($("visitedPlace"), Array.from(entertainmentPlaces));
+            
+            saveData();
+            
+            renderEntertainmentTable();
+            
+            // Clear form
+            $('entertainmentDate').value = '';
+            $('visitedPlace').value = '';
+            $('foodType').value = '';
+            $('entertainmentAmount').value = '';
+        }
+
+        function renderEntertainmentTable() {
+            const tbody = $('entertainmentTableBody');
+            tbody.innerHTML = '';
+            
+            let total = 0;
+            
+            entertainmentEntries.forEach((entry, index) => {
+                total += entry.amount;
+                
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${formatDate(entry.date)}</td>
+                    <td>${entry.visitedPlace}</td>
+                    <td>${entry.foodType}</td>
+                    <td>৳ ${entry.amount.toFixed(2)}</td>
+                    <td>
+                        <button onclick="window.openEntertainmentEdit(${index})">Edit</button>
+                        <button onclick="window.deleteEntertainment(${index})">Delete</button>
+                    </td>
+                `;
+            });
+            
+            $('entertainmentGrandTotal').textContent = `৳ ${total.toFixed(2)}`;
+            $('entertainmentGrandTotalWords').textContent = `Amount in words: ${convertNumberToWords(total)}`;
+        }
+
+        let entertainmentEditIndex = -1;
+
+        function openEntertainmentEdit(index) {
+            entertainmentEditIndex = index;
+            const entry = entertainmentEntries[index];
+            
+            $('modalEntertainmentDate').value = entry.date;
+            $('modalVisitedPlace').value = entry.visitedPlace;
+            $('modalFoodType').value = entry.foodType;
+            $('modalEntertainmentAmount').value = entry.amount;
+            
+            $('entertainmentEditModal').style.display = 'block';
+        }
+
+        function saveEntertainmentEdit() {
+            const entry = entertainmentEntries[entertainmentEditIndex];
+            
+            const oldVisitedPlace = entry.visitedPlace;
+            
+            entry.date = $('modalEntertainmentDate').value;
+            entry.visitedPlace = $('modalVisitedPlace').value;
+            entry.foodType = $('modalFoodType').value;
+            entry.amount = parseFloat($('modalEntertainmentAmount').value);
+            
+            // Update autocomplete places if needed
+            if (entry.visitedPlace !== oldVisitedPlace) {
+                entertainmentPlaces.delete(oldVisitedPlace);
+                entertainmentPlaces.add(entry.visitedPlace);
+                autocomplete($("visitedPlace"), Array.from(entertainmentPlaces));
+            }
+            
+            entertainmentEntries = sortEntriesByDate(entertainmentEntries);
+            
+            $('entertainmentEditModal').style.display = 'none';
+            saveData();
+            renderEntertainmentTable();
+        }
+
+        function deleteEntertainment(index) {
+            if (!confirm('Delete this entertainment entry?')) return;
+            
+            const entry = entertainmentEntries[index];
+            entertainmentPlaces.delete(entry.visitedPlace);
+            
+            entertainmentEntries.splice(index, 1);
+            
+            saveData();
+            
+            renderEntertainmentTable();
+        }
+
+        function closeModal(id) {
+            $(id).style.display = 'none';
+        }
+
+        const units = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
+        const teens = ['Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+        const tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+
+        function convertLessThanHundred(num) {
+            if (num < 10) return units[num];
+            if (num < 20) return teens[num - 10];
+            const ten = Math.floor(num / 10);
+            const unit = num % 10;
+            return tens[ten] + (unit > 0 ? ' ' + units[unit] : '');
+        }
+
+        function convertNumberToWords(num) {
+            if (num === 0) return 'Zero Taka Only';
+            
+            const [integerPart, fractionalPart] = num.toFixed(2).split('.');
+            let words = '';
+            let n = parseInt(integerPart);
+            
+            if (n >= 10000000) {
+                const crore = Math.floor(n / 10000000);
+                words += convertLessThanHundred(crore) + ' Crore ';
+                n %= 10000000;
+            }
+            
+            if (n >= 100000) {
+                const lakh = Math.floor(n / 100000);
+                words += convertLessThanHundred(lakh) + ' Lakh ';
+                n %= 100000;
+            }
+            
+            if (n >= 1000) {
+                const thousand = Math.floor(n / 1000);
+                words += convertLessThanHundred(thousand) + ' Thousand ';
+                n %= 1000;
+            }
+            
+            if (n >= 100) {
+                const hundred = Math.floor(n / 100);
+                words += units[hundred] + ' Hundred ';
+                n %= 100;
+            }
+            
+            if (n > 0) {
+                if (words !== '') words += 'and ';
+                words += convertLessThanHundred(n);
+            }
+            
+            words = words.trim() + ' Taka';
+            
+            if (fractionalPart && parseInt(fractionalPart) > 0) {
+                const poysha = parseInt(fractionalPart);
+                words += ` and ${convertLessThanHundred(poysha)} Poysha`;
+            }
+            
+            return words + ' Only';
+        }
+
+        function generateBill() {
+            const startDate = $('billStartDate').value;
+            const endDate = $('billEndDate').value;
+            
+            if (!startDate || !endDate) {
+                return alert('Please select both start and end dates');
+            }
+            
+            const filteredConveyance = conveyanceEntries
+                .filter(entry => entry.date >= startDate && entry.date <= endDate)
+                .sort((a, b) => new Date(a.date) - new Date(b.date));
+                
+            const filteredEntertainment = entertainmentEntries
+                .filter(entry => entry.date >= startDate && entry.date <= endDate)
+                .sort((a, b) => new Date(a.date) - new Date(b.date));
+                
+            let html = '';
+            
+            if (filteredConveyance.length) {
+                let total = 0;
+                html += `
+                    <h4>Conveyance Expenses</h4>
+                    <table class="data-table data-table-compact">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>From</th>
+                                <th>To</th>
+                                <th>Purpose</th>
+                                <th>Transport</th>
+                                <th>Amount (৳)</th>
+                            </tr>
+                        </thead>
+                        <tbody>`;
+                
+                filteredConveyance.forEach(entry => {
+                    total += entry.amount;
+                    html += `
+                        <tr>
+                            <td>${formatDate(entry.date)}</td>
+                            <td>${entry.placeFrom}</td>
+                            <td>${entry.placeTo}</td>
+                            <td>${entry.purpose}</td>
+                            <td>${entry.transportMode}</td>
+                            <td>৳ ${entry.amount.toFixed(2)}</td>
+                        </tr>`;
+                });
+                
+                html += `
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="5" style="text-align:right;"><strong>Total:</strong></td>
+                                <td class="grand-total">৳ ${total.toFixed(2)}</td>
+                            </tr>
+                            <tr>
+                                <td colspan="6" class="amount-in-words" style="font-weight:bold;">
+                                    Amount in words: ${convertNumberToWords(total)}
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>`;
+            } else {
+                html += '<h4 style="text-align:center;">Conveyance Expenses</h4><p style="text-align:center;">No conveyance entries for this period.</p>';
+            }
+            
+            if (filteredEntertainment.length) {
+                let total = 0;
+                html += `
+                    <h4>Entertainment Expenses</h4>
+                    <table class="data-table data-table-compact">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Visited Place</th>
+                                <th>Food Type</th>
+                                <th>Amount (৳)</th>
+                            </tr>
+                        </thead>
+                        <tbody>`;
+                
+                filteredEntertainment.forEach(entry => {
+                    total += entry.amount;
+                    html += `
+                        <tr>
+                            <td>${formatDate(entry.date)}</td>
+                            <td>${entry.visitedPlace}</td>
+                            <td>${entry.foodType}</td>
+                            <td>৳ ${entry.amount.toFixed(2)}</td>
+                        </tr>`;
+                });
+                
+                html += `
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="3" style="text-align:right;"><strong>Total:</strong></td>
+                                <td class="grand-total">৳ ${total.toFixed(2)}</td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="amount-in-words" style="font-weight:bold;">
+                                    Amount in words: ${convertNumberToWords(total)}
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>`;
+            } else {
+                html += '<h4 style="text-align:center;">Entertainment Expenses</h4><p style="text-align:center;">No entertainment entries for this period.</p>';
+            }
+            
+            $('letterheadContent').innerHTML = html;
+            currentBillHtml = html;
+            saveData();
+            showTab('letterhead-tab');
+        }
+
+        function autocomplete(inp, arr) {
+            let currentFocus;
+            
+            inp.addEventListener("input", function(e) {
+                const val = this.value;
+                closeAllLists();
+                
+                if (!val) return false;
+                
+                currentFocus = -1;
+                const list = document.createElement("DIV");
+                list.setAttribute("id", this.id + "autocomplete-list");
+                list.setAttribute("class", "autocomplete-items");
+                this.parentNode.appendChild(list);
+                
+                for (let i = 0; i < arr.length; i++) {
+                    const matchIndex = arr[i].toUpperCase().indexOf(val.toUpperCase());
+                    if (matchIndex !== -1) {
+                        const item = document.createElement("DIV");
+                        const preMatch = arr[i].substring(0, matchIndex);
+                        const match = arr[i].substring(matchIndex, matchIndex + val.length);
+                        const postMatch = arr[i].substring(matchIndex + val.length);
+                        
+                        item.innerHTML = preMatch + "<strong>" + match + "</strong>" + postMatch;
+                        item.innerHTML += "<input type='hidden' value='" + arr[i] + "'>";
+                        
+                        item.addEventListener("click", function(e) {
+                            inp.value = this.getElementsByTagName("input")[0].value;
+                            closeAllLists();
+                        });
+                        
+                        list.appendChild(item);
+                    }
+                }
+            });
+            
+            inp.addEventListener("keydown", function(e) {
+                let items = document.getElementById(this.id + "autocomplete-list");
+                if (items) items = items.getElementsByTagName("div");
+                
+                if (e.keyCode == 40) { // Down arrow
+                    currentFocus++;
+                    addActive(items);
+                } else if (e.keyCode == 38) { // Up arrow
+                    currentFocus--;
+                    addActive(items);
+                } else if (e.keyCode == 13) { // Enter
+                    e.preventDefault();
+                    if (currentFocus > -1 && items) {
+                        items[currentFocus].click();
+                    }
+                }
+            });
+            
+            function addActive(items) {
+                if (!items) return false;
+                removeActive(items);
+                
+                if (currentFocus >= items.length) currentFocus = 0;
+                if (currentFocus < 0) currentFocus = (items.length - 1);
+                
+                items[currentFocus].classList.add("autocomplete-active");
+            }
+            
+            function removeActive(items) {
+                for (let i = 0; i < items.length; i++) {
+                    items[i].classList.remove("autocomplete-active");
+                }
+            }
+            
+            function closeAllLists(elmnt) {
+                const items = document.getElementsByClassName("autocomplete-items");
+                for (let i = 0; i < items.length; i++) {
+                    if (elmnt != items[i] && elmnt != inp) {
+                        items[i].parentNode.removeChild(items[i]);
+                    }
+                }
+            }
+            
+            document.addEventListener("click", function(e) {
+                closeAllLists(e.target);
+            });
+        }
+        
+        // Expose functions to the global scope
+        window.showTab = showTab;
+        window.generatePDF = generatePDF;
+        window.saveCurrentLetterhead = saveCurrentLetterhead;
+        window.editSaved = editSaved;
+        window.downloadSaved = downloadSaved;
+        window.deleteSaved = deleteSaved;
+        window.saveSettings = saveSettings;
+        window.previewSignature = previewSignature;
+        window.addConveyanceEntry = addConveyanceEntry;
+        window.openConveyanceEdit = openConveyanceEdit;
+        window.saveConveyanceEdit = saveConveyanceEdit;
+        window.deleteConveyance = deleteConveyance;
+        window.addEntertainmentEntry = addEntertainmentEntry;
+        window.openEntertainmentEdit = openEntertainmentEdit;
+        window.saveEntertainmentEdit = saveEntertainmentEdit;
+        window.deleteEntertainment = deleteEntertainment;
+        window.closeModal = closeModal;
+        window.generateBill = generateBill;
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+        });
+    </script>
+</body>
+</html>
